@@ -2,7 +2,7 @@
 
 Robin Gounder and Samuel Schmidt · Research preprint · 20 December 2026
 
-[Paper](Fractional-Color-Gaussian.pdf) · [LaTeX](Fractional-Color-Gaussian.tex) · [Version 1 release](https://github.com/Kohze/fractional-color-gaussian/releases/tag/v0.1.0)
+[Paper](Fractional-Color-Gaussian.pdf) · [LaTeX](Fractional-Color-Gaussian.tex) · [Version 2 release](https://github.com/Kohze/fractional-color-gaussian/releases/tag/v0.2.0)
 
 We study the worst scalar Wasserstein-1 error for the centered sum divided by the square root of the vertex count n. Each vertex has absolute moment of fixed order p > 2 bounded by one, and the normalized sum has variance one. The dependency graph has component sizes at most m and fractional chromatic number at most k, with k tending to infinity. Families indexed by disjoint sets without edges between them must be independent.
 
@@ -12,6 +12,9 @@ We study the worst scalar Wasserstein-1 error for the centered sum divided by th
 - For 2 < p < 3 the exact leading error is (A + e) times the one-parameter maximum in equation (5), up to a lower order term. At every interior ratio it strictly exceeds each separate contribution.
 - At and above three the theorem gives the order and both separated constants. Proposition 11 gives a further two-sided bound at three by aligning jumps with a shrinking lattice. The exact constant for comparable scales at and above three remains open here.
 - Proposition 9 constructs an exactly two-valued block sum with independent coordinates on each side of a complete multipartite graph. Ordinary colorings attain the lower bounds.
+- Theorem 12 in version 2 proves a strict improvement over both separated predictions for every p ≥ 3 whenever C/A tends to t with 0 < t < p/(2 sqrt(p−1)), where C = e^(1/(p−2)). This includes equal scales for every such p. The proof uses aligned clique marks and a second construction with unequal side lengths.
+
+[Version 1](https://github.com/Kohze/fractional-color-gaussian/releases/tag/v0.1.0) remains available. Version 2 adds Section 9 and finite algebra checks. The Lean file is unchanged and does not formalize the new theorem.
 
 These results concern a supremum over graphs. The paper does not assume that a fixed graph can realize the construction. The proof is self-contained with respect to the authors' earlier preprints.
 

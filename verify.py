@@ -76,3 +76,23 @@ for j in range(2,26):
     assert 0<var<1 and third*k==(1-F(1,k))*(1-rho)*(1-2*rho)
     assert k**4 * F(1,k**4)*(1-var)+var == 1
 print('Third-moment escape: 24 exact variance and skewness controls passed.')
+
+# Exact integer and rational checks of Section 9 for sampled moment orders.
+ncheck = 0
+for p in range(3,31):
+    assert p**p < 2**p * (p-1)**(p-1)
+    assert p**2 > 4*(p-1)
+    for i in range(1,20):
+        a = 1+F(i,20)*(p-2)
+        b = a/(p-1)
+        h = (1-b)/(a-b)
+        assert 0 < b < 1 < a and 0 < h*a < 1
+        assert h*a+(1-h)*b == 1
+        x2 = (1+a)**2/(4*a)
+        assert x2 > 1
+        tp = (p**(2*p)*a**p)/(2**(2*p-4)*(p-1)**(2*p-2)*(1+a)**4)
+        assert x2**(p-2) > tp
+        assert (a+b)**(2*p)/(4*a)**p == tp*x2**2*b**2
+        assert p*(1+a) > 4*a
+        ncheck += 1
+print('Unequal-side comparison: exact rational checks passed for',ncheck,'interior points.')

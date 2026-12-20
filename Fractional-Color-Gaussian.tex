@@ -6,7 +6,7 @@
 \usepackage{microtype,booktabs,fancyhdr}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Sharp Gaussian approximation with growing fractional chromatic number},pdfauthor={Robin Gounder and Samuel Schmidt}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Gaussian approximation \enspace / \enspace Fractional coloring}\fancyhead[R]{\small Preprint \enspace / \enspace Version 1 \enspace 20 December 2026}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Gaussian approximation \enspace / \enspace Fractional coloring}\fancyhead[R]{\small Preprint \enspace / \enspace Version 2 \enspace 20 December 2026}\fancyfoot[C]{\thepage}
 \setlength{\headheight}{14pt}\setlength{\parskip}{3pt}\setlength{\parindent}{12pt}
 \setlength{\emergencystretch}{2em}\raggedbottom
 \newtheorem{theorem}{Theorem}
@@ -62,7 +62,7 @@
 \newcommand{\ZZ}{\mathbb Z}
 \newcommand{\calH}{\mathcal H}
 \begin{abstract}
-How far from normal can a variance-one sum be if its dependency graph has small components and admits a fractional coloring? We determine the threshold for uniform convergence in Wasserstein distance of order one as the color bound $k$ grows. Two scales arise from the vertex moment constraint and from an excursion of size $\sqrt{2\log k}$ within a color class. For moment orders between two and three we obtain the exact first-order constant throughout the transition. A single jump size suffices in the variational formula, and the two mechanisms together strictly exceed either separate contribution. The construction couples vectors of independent signs within a complete multipartite component so that the component sum has exactly two values. For third and higher moments we give the sharp order and the exact constant in both separated regimes. At the third moment we also give a strict improvement over the two separate lower bounds in part of the transition.
+How far from normal can a variance-one sum be if its dependency graph has small components and admits a fractional coloring? We determine the threshold for uniform convergence in Wasserstein distance of order one as the color bound $k$ grows. Two scales arise from the vertex moment constraint and from an excursion of size $\sqrt{2\log k}$ within a color class. For moment orders between two and three we obtain the exact first-order constant throughout the transition. A single jump size suffices in the variational formula, and the two mechanisms together strictly exceed either separate contribution. The construction couples vectors of independent signs within a complete multipartite component so that the component sum has exactly two values. For third and higher moments we give the sharp order and the exact constant in both separated regimes. Unequal color classes and aligned jumps give a strict improvement over both separate predictions throughout an explicit interval at every moment order at least three.
 \end{abstract}
 \noindent\textbf{Keywords.} Dependency graphs, fractional chromatic number, mean central limit theorem, Wasserstein distance, lattice correction, extremal coupling.
 
@@ -112,6 +112,8 @@ The function is convex and Lipschitz on $[0,1]$ with endpoints $K_p,B$. For $0<v
 \end{enumerate}
 All assertions hold also if the graph is required to admit an ordinary coloring with at most $\lfloor k\rfloor$ colors.
 \end{theorem}
+
+Section~\ref{unequal} shows that the maximum in \eqref{sep} underestimates the leading error whenever $C/A$ tends to a point of $(0,p/(2\sqrt{p-1}))$. In particular this happens at equal scales for every $p\ge3$.
 
 For example, for $2<p<3$ and $k=\lfloor n^\beta\rfloor$ with
 $0<\beta<(p-2)/(2p-2)$, one obtains $A/e\to1$ by taking $m$ asymptotic to $ne^2/(2k\log k)$. Indeed $m/k\to\infty$ and $m/n\to0$. The worst case then strictly exceeds both single-mechanism predictions. More generally the theorem concerns an extremum over graphs. A prescribed graph can admit much better estimates.
@@ -514,11 +516,97 @@ For the lower bound $Bc$ use the clique example of Section~7. For $L(1,v)$ use t
 The entire sum lies on a translate of $\Delta\ZZ$, including on multiple hits. Its centered independent summands have summed signed third moments asymptotic to $\Delta+\theta e$, absolute third moments of order $O(r)$ and summed fourth moments $o(r)$ since their maximum magnitude tends to zero. Here the mark variance can exceed $r$ in order. Telescope \emph{all} factors against variance-matched Gaussian factors, using the summed absolute third moments to obtain a uniform $O(r|t|^3)$ transform error. The summed fourth moments give an $o_t(r)$ Taylor remainder at fixed frequency, including the squared variances in the logarithms. Inversion as in \eqref{lower} now gives weak correction $(v+\theta c)D$. Lemma~\ref{celllower} and $\theta\uparrow1$ yield $L(1,v)$. Finally $L(s,v)$ increases strictly for $s>0$ by the explicit uniform average in Section~5, so $L(1,v)>L(v,v)=vB$ for $0<v<1$.
 \end{proof}
 
+\section{Unequal sides and strict gains at comparable scales}\label{unequal}
+For $p\ge3$, the constants in the two separated regimes suggest the benchmark $B\max(A,C)$. We now show that this benchmark is strictly too small on a whole interval. Two different constructions will be useful. In particular the sizes of the color classes matter even if all components have nearly the same size.
+
+\begin{theorem}\label{improvement}
+Suppose $p\ge3$, $A,C\to0$, $C/A\to t\in(0,\infty)$. Put
+\[
+ t_-=\left(\frac{p^p}{2^p(p-1)^{p-1}}\right)^{1/(p-2)},
+ \qquad t_+=\frac{p}{2\sqrt{p-1}} .
+\]
+Then $t_-<1<t_+$, and
+\begin{equation}\label{strict3}
+ \liminf M/A>B\max(1,t)\qquad(0<t<t_+).
+\end{equation}
+More precisely, for each integer $j>\max(1,t)$ one has
+\begin{equation}\label{align}
+ \liminf M/A\ge L\big(1+(j-1)(t/j)^{p-2},1\big).
+\end{equation}
+For $t_-<t<t_+$ a second lower bound is
+\begin{equation}\label{gain}
+ \liminf M/A\ge B\,\frac{1+a}{2\sqrt a},\qquad
+ t^{p-2}=\frac{p^p a^{p/2}}{2^{p-2}(p-1)^{p-1}(1+a)^2},
+ \qquad 1<a<p-1 .
+\end{equation}
+The value of $a$ is unique and the right side of the lower bound in \eqref{gain} exceeds $B\max(1,t)$. Both constructions use ordinary colorings.
+\end{theorem}
+
+\begin{proof}
+Round $k$ down as before. In this section set
+\[
+ u=\sqrt{2\log k},\qquad l=m/k,\qquad D_k=k u^2,\qquad
+ k(lu^2)^{1-p/2}=e/A^{p-2}\to t^{p-2}.
+\]
+In particular $l/\log k\to\infty$, $n/m=D_k/A^2$ and $\sqrt n A=ku\sqrt l\asymp k^{(p-1)/(p-2)}$.
+
+\paragraph{Aligned cliques.}
+Use Proposition~\ref{ber} on $f\sim1/\log k$ of the vertices and centered marks on the remaining full cliques. Take size $j\Delta$ with probability
+$\pi=\theta(k/\sqrt n)^p/(j\Delta)^p$ for fixed $0<\theta<1$. The variance of the marks tends to $v_0=\theta(t/j)^{p-2}<1$ since $\Delta\sim A$ and $\pi\to0$. For tuning the total variance, replace the parameter interval $[1/2,2]/(fku^2)$ in Proposition~\ref{ber} by $[(1-v_0)/2,2]/(fku^2)$. The proof there is unchanged for any two fixed positive endpoints. The mark variance tends to $v_0$ uniformly on the interval, so continuity gives total variance one. The vertex moment bound follows as in Section~7.
+
+All jumps are now integral multiples of $\Delta$. The sum of signed third moments divided by $A$ tends to $1-v_0+jv_0$, and summed fourth moments are $O(A^2)$ because each centered independent summand is bounded by $j\Delta$. As in Section~8, compare all terms to variance-matched Gaussians and apply Lemma~\ref{celllower} with scale $A$. Letting $\theta\uparrow1$ proves \eqref{align}. Since $L(s,1)$ is strictly increasing for $s>0$, this proves \eqref{strict3} for $t\le1$.
+
+\paragraph{Combining two types of sides in one component.}
+Fix fractions $0<h_0,b_0<1$. We will show
+\begin{equation}\label{root}
+ \liminf M/A\ge B X,\qquad
+ X=\sqrt{h_0 b_0}+(1-h_0)^{1-1/p}(1-b_0)^{1/p}
+          t^{(p-2)/p}X^{2/p}.
+\end{equation}
+The right side as a function of $X$ is strictly concave, positive at zero and sublinear at infinity, so there is exactly one positive solution. Choose $\sqrt{h_0 b_0}<y<X$ and write $z=(y-\sqrt{h_0 b_0})/(1-h_0)$. For sufficiently small fixed $\eps>0$,
+\begin{equation}\label{slackz}
+ \frac{(1+\eps)z^p(1-h_0)}{(1-b_0)y^2 t^{p-2}}<1 .
+\end{equation}
+Use $\lfloor n/m\rfloor$ independent blocks and a common hit within each block of probability $\rho=(1+\eps)/(D_k y^2)$. Set unused vertices to zero.
+
+Reserve $4H$ sides of length $\lfloor l\rfloor$ and one singleton, with $H=\lceil K u\rceil$ for a sufficiently large fixed $K$ specified below. Of the remaining sides a fraction tending to $h_0$ will use signs and the rest rare observations. Allocate fractions tending to $b_0$ and $1-b_0$ of the remaining vertices to the two groups. Take the floor of each group's vertex allocation divided by its side count as the common length within that group. Thus
+\[
+ l_s\sim l b_0/h_0,\qquad l_r\sim l(1-b_0)/(1-h_0).
+\]
+Use the extraction and stratification of Proposition~\ref{ber} for the sign sides, conditional on the common hit or miss. Its proof applies since $\rho$ is a fixed multiple of $1/(ku^2)$. In units of the raw sum, the difference between hit and miss means over these sides is asymptotic to $ku\sqrt l\,\sqrt{h_0b_0}$, and the deviation from the conditional mean is bounded by $8u\sqrt{l_s}$.
+
+On each rare side prescribe $l_r$ independent centered Bernoulli observations of jump size $zu\sqrt l$ and parameter $\pi=1-(1-\rho)^{1/l_r}$. By \eqref{slackz} the vertex moment is eventually below one, since
+\[
+ \pi(zu\sqrt l)^p\longrightarrow
+ \frac{(1+\eps)z^p(1-h_0)}{(1-b_0)y^2t^{p-2}} .
+\]
+For a binomial count $B_i$ with parameters $l_r,\pi$, the event $B_i>0$ has probability exactly $\rho$. Set every count to zero on a miss. On a hit stratify the positive conditional count law across the rare sides by the common quantile construction, with a random permutation. Choose occupied positions uniformly given each count. This gives the full product law within every rare side.
+
+\paragraph{One exceptional vertex.}
+Choose an integer $J>p(p-1)/(p-2)+4$. Write $W=\sum_i(B_i-J)_+$ over the rare sides. Put $-zu\sqrt l\,(W-\E W)$ at the singleton. Its absolute $p$th moment is at most
+\[
+ O\left((ku\sqrt l)^p\,\E[B_i^p\ind_{\{B_i>J\}}]\right)
+ =O\left(k^{p(p-1)/(p-2)}\rho^{J+1}\right)=o(1).
+\]
+Here convexity suffices despite dependence, and $\Prb(B_i=j)\le(l_r\pi)^j/j!$ with $l_r\pi\sim\rho$. The corrected rare sum is exactly the sum of the centered capped counts times $zu\sqrt l$. On a hit the conditional mean per capped count tends to one, and stratification bounds the deviation of the capped total from its conditional mean by $J$.
+
+The remaining total deviation in raw units is at most $8u\sqrt{l_s}+Jzu\sqrt l$. Choose $K$ so this bound divided by $H\sqrt{\lfloor l\rfloor}$ is at most $\sigma/10$ eventually, with $\sigma$ as in Proposition~\ref{ber}. Apply Lemma~\ref{repair} and the Gaussian lift to cancel this centered deviation exactly. The block now contributes a centered Bernoulli variable of spacing
+\[
+ \Delta\sim A(\sqrt{h_0 b_0}+(1-h_0)z)=Ay .
+\]
+The total variance tends to $1+\eps$. For large rows divide all vertices by the actual standard deviation of $T$, preserving the moment bound and giving variance one. The pure binomial lower bound in Section~7 yields $\liminf M/A\ge By/\sqrt{1+\eps}$. Let $\eps\downarrow0$, then $y\uparrow X$, to prove \eqref{root}.
+
+\paragraph{Choice of proportions.}
+The expression for $t^{p-2}$ in \eqref{gain} is strictly increasing on $[1,p-1]$, since its logarithmic derivative is $p/(2a)-2/(1+a)>0$ there. Its endpoints are $t_-^{p-2}$ and $t_+^{p-2}$. To understand the choice, put $b=a/(p-1)$ and $x=(1+a)/(2\sqrt a)$. The line $s\mapsto(a+s)/(2\sqrt a)$ is tangent to $\sqrt s$ at $a$ and to $t^{(p-2)/p}x^{2/p}s^{1/p}$ at $b$ by \eqref{gain}. At $a=1$ the second curve is strictly below this line at $s=1$, giving $t_-<1$. Also $t_+>1$ by $p>2$.
+
+For $1<a<p-1$ choose $h_0$ with $h_0a+(1-h_0)b=1$ and put $b_0=h_0a$. Averaging the two contact values gives $x$, so \eqref{root} holds with $X=x$. At $s=1$ the line strictly dominates both curves. Hence $x>1$ and $x>t^{(p-2)/p}x^{2/p}$, which gives $x>t$. This proves \eqref{gain} and completes the proof.
+\end{proof}
+
 \section{Scope and reproducibility}
-The open case for the leading constant in Theorem~\ref{main} is $p\ge3$ with $A/C$ tending to a finite positive value. Proposition~\ref{extra} narrows the gap at $p=3$. A bound on the aggregate third moment alone loses the cost of using some vertices for synchronized excursions and others for moment-limited jumps. Determining the joint constraint remains a separate problem. The theorem does not give a rate for the final little-oh terms, or an extremal formula at fixed $k$.
+The open case for the leading constant in Theorem~\ref{main} is $p\ge3$ with $A/C$ tending to a finite positive value. Proposition~\ref{extra} narrows the gap at $p=3$, and Theorem~\ref{improvement} rules out the maximum of the two separate predictions on an explicit interval. A bound on the aggregate third moment alone loses the cost of using some vertices for synchronized excursions and others for moment-limited jumps. Determining the joint constraint remains a separate problem. The theorem does not give a rate for the final little-oh terms, or an extremal formula at fixed $k$.
 
 \paragraph{Supplement.}
-The \href{https://github.com/Kohze/fractional-color-gaussian/releases/tag/v0.1.0}{versioned research archive} contains the source, finite checks, review notes and a partial Lean 4 formalization \cite{Lean,Mathlib}. The nine declarations verify a weighted square inequality and its covering consequence, the scalar phase identity and a bound on squared variances used in \eqref{res}, the cubic budget comparison, two-point centering, Bernoulli variance and skewness, and the outer positive branch of the uniform average calculation. The distributional constructions, analytic estimates and asymptotic theorem remain mathematical proofs in the text. The finite checks exercise marginal reconstruction and cancellation for discrete examples.
+The \href{https://github.com/Kohze/fractional-color-gaussian/releases/tag/v0.2.0}{versioned research archive} contains the source, finite checks, review notes and a partial Lean 4 formalization \cite{Lean,Mathlib}. The nine declarations verify a weighted square inequality and its covering consequence, the scalar phase identity and a bound on squared variances used in \eqref{res}, the cubic budget comparison, two-point centering, Bernoulli variance and skewness, and the outer positive branch of the uniform average calculation. The distributional constructions, analytic estimates and asymptotic theorem remain mathematical proofs in the text. The finite checks exercise marginal reconstruction and cancellation for discrete examples.
 
 \paragraph{AI assistance.}
 OpenAI tools assisted with research, proof development, review, formalization and writing.

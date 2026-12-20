@@ -1,4 +1,4 @@
-# Review notes for version 1
+# Review notes for version 2
 
 This record describes internal adversarial checks, including independent AI review passes. It is not a report of external peer review or certification of priority.
 
@@ -21,6 +21,13 @@ This record describes internal adversarial checks, including independent AI revi
 - The four Gaussian coordinates for the correction are sampled conditional on the desired sum. Their specified Gaussian distributions are unconditional. Sampling independent Gaussian coordinates in their place would destroy the exact grid.
 - In Proposition 11 an integer number of spacings defines each mark size throughout the variance adjustment. This avoids presupposing a spacing before the Bernoulli parameter is chosen.
 
+## Unequal sides in version 2
+
+- The aligned construction uses a fixed integer multiple of the spacing. The mark variance tends to a positive constant here. Retuning the background variance uses a different parameter interval from the small-mark construction of Section 8.
+- In the two-group construction one approaches the largest positive root from below while keeping the jump size strictly positive. The full moment constraint includes the extra variance factor before scaling down.
+- The singleton removes the centered excess count exactly. Convexity controls its moment without independence across sides, using the unconditional binomial tail on each side. The Gaussian correction handles the residual error of the capped counts.
+- Rational examples test both contact values, the strict comparisons and the derivative sign. These checks cover selected parameter values only. They are separate from the proof for real p in the paper.
+
 ## Limits
 
-The nine Lean declarations check finite inequalities and identities described in Section 9. The formal file does not encode Theorem 1 or Proposition 11. The unresolved leading constant at comparable scales for p at least three, fixed color budgets, higher-dimensional transport and graph-specific attainment lie outside the proved assertions. The literature comparison is targeted and cannot exclude an earlier equivalent result.
+The nine Lean declarations check finite inequalities and identities described in Section 10. The formal file does not encode Theorem 1 or Proposition 11. The unresolved leading constant at comparable scales for p at least three, fixed color budgets, higher-dimensional transport and graph-specific attainment lie outside the proved assertions. The literature comparison is targeted and cannot exclude an earlier equivalent result.
