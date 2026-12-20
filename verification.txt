@@ -1,0 +1,14 @@
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+24e39fe0460033fcc3c03c0e394c52c0da051dc5f1f756119ac1af0de1db5569 ColorBounds.lean
+'ColorBounds.weighted_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColorBounds.cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColorBounds.phase_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColorBounds.resonance_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColorBounds.cubic_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColorBounds.centered_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColorBounds.bern_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColorBounds.bern_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ColorBounds.truncated_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ColorBounds
+Audit passed. 9 declarations. Fresh imports: False
