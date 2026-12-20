@@ -2,7 +2,7 @@
 import argparse, os, re, subprocess, hashlib, sys, tempfile
 from pathlib import Path
 srcdir = Path(__file__).resolve().parent
-modules = {"ColorBounds": ["weighted_sq","cover_bound","phase_identity","resonance_budget","cubic_budget","centered_pair","bern_variance","bern_skew","truncated_uniform"]}
+modules = {"ColorBounds": ["weighted_sq","cover_bound","phase_identity","resonance_budget","cubic_budget","centered_pair","bern_variance","bern_skew","truncated_uniform","finite_minkowski","large_state_cap","line_contact","plateau_linear","plateau_tangent","cubic_strict"]}
 parser = argparse.ArgumentParser()
 parser.add_argument('mathlib',type=Path,help='Pinned Mathlib git checkout with cached imports')
 parser.add_argument('--fresh',action='store_true',help='Also replay transitive imports')

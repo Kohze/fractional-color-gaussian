@@ -96,3 +96,69 @@ for p in range(3,31):
         assert p*(1+a) > 4*a
         ncheck += 1
 print('Unequal-side comparison: exact rational checks passed for',ncheck,'interior points.')
+
+# Profile tests with rational inputs, including the linear segment.
+def price(y,b,p):
+    turn = b*p/(p-1)
+    if y <= b: return F(0)
+    if y < turn: return p*turn**(p-1)*(y-b)
+    return y**p
+
+cases = 0
+for p in range(3,10):
+    for b in [F(0),F(1,3),F(1),F(5,2)]:
+        for i in range(121):
+            y = F(i,30)
+            h = price(y,b,p)
+            assert max(0,y-b)**p <= h <= y**p <= h+b**p
+            assert price(y*F(4,5),b,p) <= F(4,5)**p*h
+            if i:
+                assert 2*h <= price(y-F(1,30),b,p) + price(y+F(1,30),b,p)
+            cases += 1
+print('Price function: rational convexity, scaling and power bounds passed for',cases,'entries.')
+cases = 0
+for p in range(3,9):
+    for n in range(2,14):
+        for j in range(1,n):
+            b = F(7,5)
+            turn = b*p/(p-1)
+            y = b+(turn-b)*F(j,n)
+            matrix = [[turn if (h+c)%n < j else b for c in range(n)] for h in range(n)]
+            assert all(sum(col)==n*y for col in zip(*matrix))
+            assert all(sum(z**p for z in row if z>b)==n*price(y,b,p) for row in matrix)
+            cases += 1
+print('Cyclic arrays: row costs and column means passed for',cases,'matrices.')
+
+# Splitting a count uniformly. The exponential factor cancels on both sides.
+from itertools import product
+from math import factorial, prod
+cases = 0
+for m in range(1,6):
+    rate = F(3,17)
+    for indices in product(range(4),repeat=m):
+        n = sum(indices)
+        prob = rate**n/factorial(n)
+        mult = F(factorial(n),prod(factorial(j) for j in indices)*m**n)
+        assert prob*mult == prod((rate/m)**j/factorial(j) for j in indices)
+        cases += 1
+print('Poisson allocation:',cases,'exact coefficient identities passed.')
+
+# Scalar controls for length reweighting, using L with rational square roots
+# for both L and 1+L. Even p keeps the p-moment after adjustment rational.
+cases = 0
+for p in [4,6,8,10]:
+    delta = F(1,80*p)
+    eta = 4*p*delta
+    for j in [1,2,4,10,20,1000,10**6]:
+        z,S = (j-F(1,j))/2, (j+F(1,j))/2
+        L = z*z
+        assert S*S == 1+L
+        B = L+eta*S*S
+        r = 1+eta*S
+        for s in [F(0),F(2,3),F(1)]:
+            v = s*z+delta*S
+            assert v*v <= B
+            assert B-v**p/B**(p//2-1) >= L*(1-s**p)+eta*S*S/2
+            assert S**p/r**(p-2) <= eta**(2-p)*S*S
+            cases += 1
+print('Length reweighting: exact slack tests passed for',cases,'models.')

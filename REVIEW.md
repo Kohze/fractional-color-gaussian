@@ -1,4 +1,4 @@
-# Review notes for version 2
+# Review notes for version 3
 
 This record describes internal adversarial checks, including independent AI review passes. It is not a report of external peer review or certification of priority.
 
@@ -28,6 +28,16 @@ This record describes internal adversarial checks, including independent AI revi
 - The singleton removes the centered excess count exactly. Convexity controls its moment without independence across sides, using the unconditional binomial tail on each side. The Gaussian correction handles the residual error of the capped counts.
 - Rational examples test both contact values, the strict comparisons and the derivative sign. These checks cover selected parameter values only. They are separate from the proof for real p in the paper.
 
+## Comparable scales in version 3
+
+- The side budget is uniform after normalization by the square root of one plus the relative length. An additive error proportional only to length can fail on very long sides. The change of weights absorbs the larger error. For vanishing component fractions the Gaussian exponent retains the reciprocal component fraction before the measure is rescaled.
+- At zero limiting span, the assigned level is at most the available contribution after reweighting. The floor is taken before division by the common cost factor. The separate sign profile restores the missing variance without needing a grid.
+- Cubic mass escaping beyond the aggregate cutoff uses only unused charged capacity. Uncharged contributions are bounded after averaging across sides. This order of operations permits simultaneous hits on arbitrary sets of sides.
+- The ordinary multipartite construction splits each state and side type once. A cyclic array realizes the same column mean at every copy and the same cost on each copy of a type. Zero free entries use symmetric mass from the sign law. A singleton absorbs the centered clipping excess and Gaussian sides repair the bounded error. The common spacing uses the number of main sides after reservations.
+- Splitting a common Poisson count among positions on every side preserves the product law within each side. All occurrences are counted in the total displacement. Independent superposition avoids a covariance error.
+- The approximation bound transfers cubic mass from deleted states to the residual budget only for p = 3. If the enlarged residual is zero there is no replacement to make. At positive span, renormalization also changes the span, and the error bound includes that change.
+- The clique threshold proof uses the strict cutoff x > t_+. Equality belongs to the lower levels. The estimate from Minkowski bounds the moment on the upper levels because their root strictly exceeds the other branch of the maximum. The case of no upper levels is treated separately.
+
 ## Limits
 
-The nine Lean declarations check finite inequalities and identities described in Section 10. The formal file does not encode Theorem 1 or Proposition 11. The unresolved leading constant at comparable scales for p at least three, fixed color budgets, higher-dimensional transport and graph-specific attainment lie outside the proved assertions. The literature comparison is targeted and cannot exclude an earlier equivalent result.
+The fifteen Lean declarations check the steps described in Section 15. The formal file does not encode the principal limit theorems or all of Theorem 16. The threshold is defined implicitly. Fixed color budgets, higher-dimensional transport and graph-specific attainment lie outside the proved assertions. The literature comparison is targeted and cannot exclude an earlier equivalent result.

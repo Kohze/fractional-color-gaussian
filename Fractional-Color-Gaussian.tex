@@ -6,7 +6,7 @@
 \usepackage{microtype,booktabs,fancyhdr}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Sharp Gaussian approximation with growing fractional chromatic number},pdfauthor={Robin Gounder and Samuel Schmidt}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Gaussian approximation \enspace / \enspace Fractional coloring}\fancyhead[R]{\small Preprint \enspace / \enspace Version 2 \enspace 20 December 2026}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Gaussian approximation \enspace / \enspace Fractional coloring}\fancyhead[R]{\small Preprint \enspace / \enspace Version 3 \enspace 20 December 2026}\fancyfoot[C]{\thepage}
 \setlength{\headheight}{14pt}\setlength{\parskip}{3pt}\setlength{\parindent}{12pt}
 \setlength{\emergencystretch}{2em}\raggedbottom
 \newtheorem{theorem}{Theorem}
@@ -62,7 +62,7 @@
 \newcommand{\ZZ}{\mathbb Z}
 \newcommand{\calH}{\mathcal H}
 \begin{abstract}
-How far from normal can a variance-one sum be if its dependency graph has small components and admits a fractional coloring? We determine the threshold for uniform convergence in Wasserstein distance of order one as the color bound $k$ grows. Two scales arise from the vertex moment constraint and from an excursion of size $\sqrt{2\log k}$ within a color class. For moment orders between two and three we obtain the exact first-order constant throughout the transition. A single jump size suffices in the variational formula, and the two mechanisms together strictly exceed either separate contribution. The construction couples vectors of independent signs within a complete multipartite component so that the component sum has exactly two values. For third and higher moments we give the sharp order and the exact constant in both separated regimes. Unequal color classes and aligned jumps give a strict improvement over both separate predictions throughout an explicit interval at every moment order at least three.
+How far from normal can a variance-one sum be if its dependency graph has small components and admits a fractional coloring? We determine the threshold for uniform convergence in Wasserstein distance of order one as the color bound $k$ grows. Two scales arise from the vertex moment constraint and from an excursion of size $\sqrt{2\log k}$ within a color class. For moment orders between two and three we obtain the exact first-order constant throughout the transition. A single jump size suffices in the variational formula, and the two mechanisms together strictly exceed either separate contribution. The construction couples vectors of independent signs within a complete multipartite component so that the component sum has exactly two values. For third and higher moments we obtain the exact transition by optimizing over at most two finite lists of excursions and give a quantitative bound on the list sizes needed for approximation. The formula includes a separate contribution from escaping third moments. We prove that a clique construction becomes exactly optimal above a finite threshold and that both isolated mechanisms fall strictly short below it.
 \end{abstract}
 \noindent\textbf{Keywords.} Dependency graphs, fractional chromatic number, mean central limit theorem, Wasserstein distance, lattice correction, extremal coupling.
 
@@ -105,7 +105,11 @@ The function is convex and Lipschitz on $[0,1]$ with endpoints $K_p,B$. For $0<v
 \begin{equation}\label{strict}
  \max\{vB,(1-v)K_p\}<\sF_p(v)\le vB+(1-v)K_p .
 \end{equation}
-\item For $p\ge3$, $M\asymp_p A+C$. If $C=o(A)$ or $A=o(C)$, then
+\item For $p\ge3$, $M\asymp_p A+C$. For the continuous function of \eqref{exactvar}, 
+\begin{equation}\label{general}
+ M=A\,\mathcal G_p(C/A)+o(A+C).
+\end{equation}
+In particular if $C=o(A)$ or $A=o(C)$, then
 \begin{equation}\label{sep}
  M=(B+o(1))\max\{A,C\}.
 \end{equation}
@@ -113,18 +117,18 @@ The function is convex and Lipschitz on $[0,1]$ with endpoints $K_p,B$. For $0<v
 All assertions hold also if the graph is required to admit an ordinary coloring with at most $\lfloor k\rfloor$ colors.
 \end{theorem}
 
-Section~\ref{unequal} shows that the maximum in \eqref{sep} underestimates the leading error whenever $C/A$ tends to a point of $(0,p/(2\sqrt{p-1}))$. In particular this happens at equal scales for every $p\ge3$.
+The proof first establishes the order and \eqref{sep} in Sections~2--7. Theorem~\ref{exact} and subsequence extraction give \eqref{general}, including arbitrary oscillation of $C/A$. Proposition~\ref{size} bounds the size of the optimization. Section~\ref{unequal} shows that the maximum in \eqref{sep} underestimates the leading error whenever $C/A$ tends to a point of $(0,p/(2\sqrt{p-1}))$. Theorem~\ref{threshold} identifies a finite threshold $t_c(p)$ above which the clique value $Bt$ is exact for $\mathcal G_p(t)$, with strict gain over both separate values below it.
 
 For example, for $2<p<3$ and $k=\lfloor n^\beta\rfloor$ with
 $0<\beta<(p-2)/(2p-2)$, one obtains $A/e\to1$ by taking $m$ asymptotic to $ne^2/(2k\log k)$. Indeed $m/k\to\infty$ and $m/n\to0$. The worst case then strictly exceeds both single-mechanism predictions. More generally the theorem concerns an extremum over graphs. A prescribed graph can admit much better estimates.
 
 \paragraph{Why the two scales coexist.}
-A clique can repeat a rare observation $k$ times. This makes a total jump probability of order $e$ possible for a fixed jump size. There is a second possibility. Each side of a complete multipartite component has an independent sum. One can synchronize upper quantiles of these sums across the sides and cancel nearly all of the ordinary fluctuations. A sufficiently rare synchronized excursion has height close to $A$. Exact cancellation matters because a residual fluctuation can wash out the lattice correction in \eqref{B}. The construction in Section~\ref{construction} makes the sum exactly Bernoulli after centering and rescaling. A vanishing fraction of the vertices can thus supply the entire limiting variance, leaving almost all vertices available for jumps of fixed size.
+A clique can repeat a rare observation $k$ times. This makes a total jump probability of order $e$ possible for a fixed jump size. There is a second possibility. The variables on each side of a complete multipartite component are independent. One can synchronize upper quantiles of these sums across the sides and cancel nearly all of the ordinary fluctuations. A sufficiently rare synchronized excursion has height close to $A$. Exact cancellation matters because a residual fluctuation can wash out the lattice correction in \eqref{B}. The construction in Section~\ref{construction} makes the sum exactly Bernoulli after centering and rescaling. A vanishing fraction of the vertices can thus supply the entire limiting variance, leaving almost all vertices available for jumps of fixed size.
 
 \paragraph{Context.}
 The lattice and skewness terms in the mean central limit theorem go back to Esseen \cite{E}. See also \cite{Gold,Rio,Zol} for sharp constants and related distances. Fractional coloring is a standard way to transfer independent concentration estimates to dependency graphs \cite{Janson}. Our tail proof combines this idea with a two-term inequality in the tradition of Fuk and Nagaev \cite{FN}. The problem of arranging given marginal laws to control their sum is related to joint mixability \cite{Wang}. Here we need a prescribed two-point sum together with product marginals on entire sides.
 
-Our earlier preprints address degree bounds, prescribed graphs and bipartite blocks \cite{first,prescribed,bip}. We adapt the smoothing and cell arguments of \cite{bip}. In the growing-color setting individual block variances are negligible even on the square of the error scale. A variance-weighted limit of the block sums now determines all relevant Fourier frequencies. The upper bound must preserve the coefficient of both a Gaussian exponent and a moment budget. The proof below supplies the details independently of the earlier preprints.
+For degree-based Berry--Esseen estimates see Janisch and Lehéricy \cite{JL} and the truncated-moment bound of Janisch \cite{Jan}. A degree cap can be much larger than the number of colors, even on a complete bipartite graph. Our earlier preprints address degree bounds, prescribed graphs and bipartite blocks \cite{first,prescribed,bip}. We adapt the smoothing and cell arguments of \cite{bip}. In the growing-color setting individual block variances are negligible even on the square of the error scale. A variance-weighted limit of the block sums now determines all relevant Fourier frequencies. The upper bound must preserve the coefficient of both a Gaussian exponent and a moment budget. The proof below supplies the details independently of the earlier preprints.
 
 \section{Tail estimates with two different constants}
 Write $V_i=X_i/\sqrt n$ and $Y_g=\sum_{i\in g}V_i$ for a component of size $l_g$. The $Y_g$ are independent. In each component take weights $\lambda_H$ on independent sets with total exactly $k$ and coverage exactly one. To achieve this, transfer excess weight on sets containing a vertex to the same sets with that vertex deleted, then add weight to the empty set. With $S_H=\sum_{i\in H}V_i$, we have $Y_g=\sum_H\lambda_H S_H$. Hence
@@ -467,7 +471,7 @@ eventually. Thus if $C/r$ has a positive limit, \eqref{lower} gives a lower boun
 \paragraph{Necessity.}
 Any law on a translate of a lattice with spacing at least $\eps>0$ has $W_1$ distance from the normal bounded below in terms of $\eps$. Indeed the normal must pay at least its mean distance to the lattice. Only boundedly many points lie in $[-2,2]$, so deleting sufficiently small neighborhoods of them leaves at least unit length in $[-1,1]$.
 
-If $e$ stays bounded below on a subsequence, reduce $k$ to $\lfloor c n^{(p-2)/(2p-2)}\rfloor$ for sufficiently small fixed $c>0$. This is allowed and makes the new $e$ tend to $c^{p-1}$. The preceding clique calculation, valid for every $p>2$, works with a fixed sufficiently small positive $\Delta$ in place of $(1-\eta)C$. If instead $e\to0$ and $A$ stays bounded below, \eqref{ratio} holds and Proposition~\ref{ber} applies with all full blocks and variance one, since $f\ge1/2$. Again the spacing stays bounded below. All examples use ordinary colorings. This completes the proof of Theorem~\ref{main}.
+If $e$ stays bounded below on a subsequence, reduce $k$ to $\lfloor c n^{(p-2)/(2p-2)}\rfloor$ for sufficiently small fixed $c>0$. This is allowed and makes the new $e$ tend to $c^{p-1}$. The preceding clique calculation, valid for every $p>2$, works with a fixed sufficiently small positive $\Delta$ in place of $(1-\eta)C$. If instead $e\to0$ and $A$ stays bounded below, \eqref{ratio} holds and Proposition~\ref{ber} applies with all full blocks and variance one, since $f\ge1/2$. Again the spacing stays bounded below. All examples use ordinary colorings. This completes the proof of Theorem~\ref{main} apart from \eqref{general}.
 
 \section{A sharper comparison at the third moment}\label{thirdsection}
 For $p=3$ we have $C=e$ and $r=A+e$. There is an additional possibility. Jumps can be much larger than $r$ and still tend to zero through integer multiples of the grid spacing. They then produce a skewness correction while preserving the grid.
@@ -486,7 +490,7 @@ Then
 In particular for $1/2\le v<1$ the first entry strictly exceeds both $vB$ and $cB$.
 \end{proposition}
 \begin{proof}
-The endpoints follow from Theorem~\ref{main}. Suppose $0<v<1$. We first prove the excess bound, for each fixed $a>v$,
+The endpoints follow from \eqref{sep}. Suppose $0<v<1$. We first prove the excess bound, for each fixed $a>v$,
 \begin{equation}\label{excess}
  \sum_g\E (|Y_g|^3-(ar)^3)_+ \le e+o(r).
 \end{equation}
@@ -602,11 +606,316 @@ The expression for $t^{p-2}$ in \eqref{gain} is strictly increasing on $[1,p-1]$
 For $1<a<p-1$ choose $h_0$ with $h_0a+(1-h_0)b=1$ and put $b_0=h_0a$. Averaging the two contact values gives $x$, so \eqref{root} holds with $X=x$. At $s=1$ the line strictly dominates both curves. Hence $x>1$ and $x>t^{(p-2)/p}x^{2/p}$, which gives $x>t$. This proves \eqref{gain} and completes the proof.
 \end{proof}
 
+\section{The exact constant at comparable scales}\label{profiles}
+We now determine the limit left between the bounds of Sections~8 and~9. It is convenient to optimize over finite lists of possible block excursions. The optimization has no graph or row-size parameter. The number of entries required for a given accuracy is bounded in Section~\ref{finite}. Throughout Sections~\ref{profiles}--\ref{finite} assume
+\[
+ p\ge3,\qquad A,C\longrightarrow0,\qquad C/A\longrightarrow t\in(0,\infty),
+ \qquad \tau=t^{p-2}.
+\]
+Write $u=\sqrt{2\log k}$, $l=m/k$, $D_k=ku^2$, $N=n/m=D_k/A^2$ and $\tau_n=k(lu^2)^{1-p/2}=e/A^{p-2}\to\tau$. These identities hold also for real $k$.
+
+\subsection{The optimization}
+For $b\ge0$, let $b_*=pb/(p-1)$ and define the convex nondecreasing function
+\begin{equation}\label{price}
+ P_b(y)=\begin{cases}
+ 0&0\le y\le b,\\
+ p b_*^{p-1}(y-b)&b<y<b_*,\\
+ y^p& y\ge b_* .
+ \end{cases}
+\end{equation}
+At $b=0$ the two values at zero agree. This is the lower convex envelope of the function which costs zero up to $b$ and $y^p$ above $b$. Indeed the segment from $(b,0)$ is tangent to the power curve at $b_*$. The segment describes the option of using only a fraction of a group of sides for a large observation while the rest provide a sign excursion.
+
+A \emph{profile} has finitely many side types $i$ with weights $w_i>0$ summing to one, relative lengths $L_i\ge0$ with $\sum_i w_i L_i\le1$, and amplitudes $0\le s_i\le1$. It has finitely many states $j$ of intensities $\lambda_j>0$, with contributions $y_{ij}\ge0$. The intensities need not sum to one. Write
+\[
+ b_i=s_i\sqrt{L_i},\qquad x_j=\sum_i w_i y_{ij}>0,\qquad
+ V=\sum_j\lambda_j x_j^2,\qquad K=\sum_j\lambda_j x_j^3.
+\]
+There may be no states. For $p=3$ also choose numbers $z_i\ge0$ and set $R=(\sum_i w_i z_i)^3$. For $p>3$ put $z_i=R=0$. Require
+\begin{equation}\label{cost}
+ \sum_j\lambda_j P_{b_i}(y_{ij})+z_i^p\le \tau L_i(1-s_i^p)
+ \quad\text{for each }i .
+\end{equation}
+Thus different states of a side must share a single budget. The term $z_i$ at the third moment allows a jump on a scale much larger than $A$.
+
+Take a finite probability mixture of profiles and denote averages by a bar. Impose $\bar V=1$. Choose $d\ge0$ common to the mixture. If $d>0$, require all $x_j$ in every profile to be positive integer multiples of $d$. For $d=0$ there is no restriction. For $a\ne0$ put $J_a^{(3)}=H_a/|a|^3$. Define
+\begin{equation}\label{exactvar}
+ \mathcal G_p(t)=\sup\int_\R \E_U\left|
+     \bar K D(x)+dU\phi(x)+\bar R J_a^{(3)}(x)\right|\,dx ,
+\end{equation}
+over the stated data and $a\in\R\setminus\{0\}$. For $p>3$ the objective is simply $L(\bar K,d)$ in the notation of Proposition~\ref{extra}. The one-sided limits $J_{0^\pm}^{(3)}=\pm D$ and the limit zero at infinity may be included without changing the supremum, by \eqref{tay} and \eqref{kernel}.
+
+\begin{theorem}\label{exact}
+Under the assumptions of this section,
+\[
+ \lim_{n\to\infty} M_p(n,m,k)/A=\mathcal G_p(t).
+\]
+The same limit holds under the ordinary coloring restriction. Two profiles suffice in the supremum. The function $\mathcal G_p$ is finite, continuous and nondecreasing on $(0,\infty)$. Moreover $\mathcal G_p(t)\to B$ as $t\downarrow0$ and $\mathcal G_p(t)/t\to B$ as $t\to\infty$.
+\end{theorem}
+
+\paragraph{Checks on the formula.}
+One side type of unit length with $s=0$, $x=t$ and $\lambda=t^{-2}$ gives $Bt$ by taking $d=t$. With $s=1$, $x=\lambda=d=1$ the value is $B$. For \eqref{root} take weights $h_0,1-h_0$, lengths $b_0/h_0,(1-b_0)/(1-h_0)$ and amplitudes $1,0$. With one state of intensity $X^{-2}$, let the first type supply its full threshold, and the second supply $(X-\sqrt{h_0b_0})/(1-h_0)$. This gives $x=d=X$. To recover \eqref{align}, give weight $1-\delta$ to the unit-length, zero-amplitude profile with $x=j,\lambda=\tau/j^p$. Use the remaining weight for the unit-length sign profile at $x=1$ with intensity chosen for $\bar V=1$. Take $d=1$ and let $\delta\downarrow0$.
+
+\paragraph{Elementary bounds.}
+Since $P_b(y)\ge(y-b)_+^p$ and $\sum_iw_i b_i\le1$, Jensen gives
+\begin{equation}\label{profbound}
+ \sum_j\lambda_j(x_j-1)_+^p\le\tau,\qquad
+ 0\le d\le\bar K\le 2+2^p\tau,\qquad 0\le\bar R\le\tau .
+\end{equation}
+For $\bar K$ split at two and use $\bar V=1$. The objective is convex in $(\bar K,\bar R)$ at fixed $d,a$. Among the profiles of any given mixture the weight polytope has just the mass and variance equalities, so a maximizing extreme point uses at most two profiles. Monotonicity follows by increasing the budget. To pass from $t$ to $ct$ for $0<c<1$, multiply $y_{ij},d$ by $c$, the rates by $c^{-2}$ and, at $p=3$, $z_i$ by $c^{1/3}$. Since $P_b(cy)\le c^pP_b(y)$ by homogeneity in $(b,y)$ and monotonicity in $b$, these data are feasible and their objective is multiplied by $c$. This proves continuity.
+
+\section{From fractional colorings to profiles}\label{toprofile}
+Consider a component $g$ of size $\alpha m$, $0<\alpha\le1$. Use an exact fractional coloring as in Section~2. Its sides are the independent sets $H_i$, with probability weights $w_i=\lambda_{H_i}/k$ (combine repetitions and omit zero weights). Let
+\[
+ L_i=\frac{|H_i|}{\alpha l},\quad
+ Y_i^*=\frac{|\sum_{h\in H_i}X_h|}{u\sqrt l},\quad
+ X^*=\frac{|Y_g|}{A},\quad
+ d\mu=\frac{D_k}{\alpha}\,d\Prb .
+\]
+Then $\sum_i w_iL_i=1$ and $X^*\le\sum_i w_iY_i^*$. We will give component $g$ mixture weight $\alpha/N$. Thus for any test $f$, the sum of its integrals with these weights is
+\begin{equation}\label{rowmix}
+ \overline{\int f(X^*)\,d\mu}= A^2\sum_g\E f(|Y_g|/A).
+\end{equation}
+In particular the averaged second moment is one. The measure $\mu$ itself can have arbitrarily large mass.
+
+\begin{lemma}[Independent side]\label{side}
+Fix $0<\delta<1$. On each side there is an $s_i\in[0,1]$ such that, writing $L=L_i$, $S=\sqrt{1+L}$ and $s=s_i$,
+\begin{equation}\label{sideineq}
+ \int (Y_i^*)^p\ind_{\{Y_i^*>s\sqrt L+\delta S\}}\,d\mu
+ \le \tau L(1-s^p)+o(1)S^p .
+\end{equation}
+The little-oh is uniform over all components, all sides and all admissible rows.
+\end{lemma}
+\begin{proof}
+Empty sides are immediate. For $h\in H_i$ put $\xi_h=X_h/(u\sqrt l S)$ and choose $0<\theta<\delta/100$. Let $s^2$ be the average over the side of $\E[X_h^2\ind_{\{|\xi_h|\le\theta\}}]$. We have
+\[
+ \sum_h\E|\xi_h|^p\le \frac{\alpha\tau_n L}{D_k S^p},\qquad
+ \sum_h\E[|\xi_h|^p\ind_{\{|\xi_h|>\theta\}}]
+ \le \frac{\alpha\tau_n L(1-s^p)}{D_k S^p}.
+\]
+The second inequality uses Jensen on the truncated second moments. Put $q=\alpha/D_k$ and $b=s\sqrt L/S\le1$. In these units the total hit probability is $O_\delta(q)$, where a hit means $|\xi_h|>\theta$ and $\theta$ is fixed in terms of $\delta$.
+
+On the union of hits the sum of removed variables has $p$th moment at most $(1+o(1))$ times the second bound above, by the independent count argument of Lemma~\ref{sharp}. The sum of the retained variables on this union has $p$th moment $o(q)$. Indeed conditional on a specified hit its retained entry vanishes. The others have summed absolute means bounded by $O_\delta(q)$ by centering before truncation, variance sum at most $\alpha b^2/u^2$, and total centered input $p$th moments $O_p(q)$. Integrating Lemma~\ref{fn} from zero bounds the centered sum's $p$th moment by $O_p(q+u^{-p})=o(1)$. Sum over the hit probabilities. Minkowski thus changes the bound for the removed variables by $o(q)$.
+
+On no hit it suffices to bound the centered sum of retained variables above $a=b+\delta/2$, since the drift is $O_\delta(q)$. Each centered input has magnitude at most $2\theta<a/12$, with summed $(p+1)$st moments $O_\delta(q)$. Apply Lemma~\ref{fn} at order $p+1$ for $x\ge a$. The individual tails vanish and the squared term costs $O_\delta(q^2)$ in the $p$th moment, including the boundary term at $a$. The Gaussian term costs at most
+\[
+ O_\delta\big(k^{-(1+\delta/2)^2/\alpha}\big)=o(q)
+\]
+uniformly, since $a/b\ge1+\delta/2$ when $b>0$. This follows by the same Gaussian integration as in Lemma~\ref{coarse}, and $D_k k^{-(1+\delta/2)^2/\alpha}/\alpha$ is maximal at $\alpha=1$ for large $k$. If $b=0$ the centered retained sum vanishes. Multiply by $S^p/q$ and use $\tau_n\to\tau$.
+\end{proof}
+
+\subsection{An exact change of weights}
+For very long sides the error in \eqref{sideineq} need not be small compared with $L$. We absorb it by changing the side weights, preserving every aggregate contribution up to a common factor. Fix $\eta=4p\delta<1$, $c=1+2\eta$, and on each side put
+\[
+ B_i=L_i+\eta S_i^2,\quad S_i=\sqrt{1+L_i},\quad r_i=1+\eta S_i,\qquad
+ w'_i=\frac{w_i r_i}{c},\quad L'_i=\frac{B_i}{r_i^2},\quad
+ s'_i=\frac{s_i\sqrt{L_i}+\delta S_i}{\sqrt{B_i}} .
+\]
+The new weights sum to at most one by $\sum_iw_iS_i\le\sqrt2$. Add an empty side to complete the probability. Also $\sum_iw'_i L'_i\le\sum_i w_i B_i/c=1$ and $s'_i\le1$ since $2\delta+\delta^2\le\eta$. The new threshold $b'_i=s'_i\sqrt{L'_i}$ is the threshold of \eqref{sideineq} divided by $r_i$.
+
+For $F(B,a)=B-a^p B^{1-p/2}$ on $0\le a\le\sqrt B$ we have $\partial_B F\ge1$ and $|\partial_a F|\le p\sqrt B$. Increase the first argument from $L_i$ to $B_i$ and then the second by $\delta S_i$. Since $\sqrt{B_i}\le\sqrt2 S_i$,
+\[
+ B_i(1-(s'_i)^p)\ge L_i(1-s_i^p)+\tfrac12\eta S_i^2 .
+\]
+At zero length use the continuous extension at $(0,0)$. As $S_i^p/r_i^{p-2}\le\eta^{2-p}S_i^2$, Lemma~\ref{side} now gives, for large rows,
+\begin{equation}\label{reweight}
+ \int (Y_i^*/r_i)^p\ind_{\{Y_i^*/r_i>b'_i\}}\,d\mu
+ \le\tau L'_i(1-(s'_i)^p).
+\end{equation}
+The new weighted sum of $Y_i^*/r_i$ is at least $X^*/c$. Reduce these nonnegative contributions proportionally, pointwise, to numbers $y_i$ with $\sum_iw'_i y_i=X^*/c$ (use zero for a zero total). The estimate \eqref{reweight} still holds for $y_i$.
+
+\subsection{Extraction and the escaping third moment}
+Work on an arbitrary subsequence of rows. Apply Lemmas~\ref{mom}, \ref{smooth} and \ref{cellupper} on scale $A$. This is just a change of units since $r/A\to 1+t$. Equivalently replace $r$ by $A$ in the definition of $\nu_n$ and in Sections~4 and~5, retaining the cutoff $h$ from Section~2. After extraction we have a limiting span $d\ge0$, tight variance measures, and a cell upper bound with correction
+\begin{equation}\label{fullcorr}
+ Q=\lim_{n\to\infty}\frac1A\sum_g\E H_{Y_g}\quad\text{in } L^1 .
+\end{equation}
+Indeed on $|Y_g|\le h$, \eqref{tay} gives $H_{Y_g}=Y_g^3D+o(|Y_g|^3)$ uniformly in $L^1$, and $\sum_g\E|Y_g|^3=O(A)$. If $d>0$, the limiting variance law is supported on $d\ZZ\setminus\{0\}$.
+
+Choose cutoffs $M_n\uparrow\infty$ sufficiently slowly that $A M_n\to0$. On $X^*\le M_n$, the term in \eqref{fullcorr} is thus approximated in $L^1$ by a multiple of $D$, whose coefficient has absolute value at most
+\[
+ K_n^0=\overline{\int_{\{X^*\le M_n\}} (X^*)^3\,d\mu}.
+\]
+The remaining terms, for $p=3$, belong to $R_n^0$ times the closed convex hull of $J_a^{(3)}$, where
+$R_n^0=\overline{\int_{\{X^*> M_n\}} (X^*)^3\,d\mu}$.
+For $p>3$ this latter mass tends to zero, since Lemma~\ref{coarse} at $u=2A$ in the notation of that lemma, with $s=P=p$ and exponential coefficient greater than $1/4$, gives $\sum_g\E|Y_g|^p=O(A^{p-2})$ after adding the part below $2A$. For all $p\ge3$, $K_n^0+R_n^0$ stays bounded.
+
+We describe the extraction with errors tending to zero. First let $\delta=\delta_n\downarrow0$ sufficiently slowly that \eqref{reweight} holds, so $c\to1$. If $d>0$, keep just those $X^*\le M_n$ within $\epsilon_n$ of a positive multiple $jd$ and assign them the value $x_j=j(d-2\epsilon_n)/c$. Here $\epsilon_n\downarrow0$ slowly and eventually $\epsilon_n<d/4$. This rounds down from $X^*/c$. We may take the discarded variance inside the cutoff to be $o(1/M_n)$. Indeed for fixed $\epsilon>0$ the variance mass at distance at least $\epsilon$ from the positive grid tends to zero by weak convergence of the absolute variance laws. Choose $\epsilon_n$ slowly and then $M_n$ slowly. The omitted cubic mass inside the cutoff is consequently $o(1)$. The retained values have relative rounding loss $o(1)$ uniformly, and the variance outside the cutoff is $o(1)$ by tightness.
+
+For $d=0$ discard $X^*<\epsilon_n$ inside the cutoff at cubic cost at most $\epsilon_n$, and assign the rest the values $(\epsilon_n^2/c)\lfloor X^*/\epsilon_n^2\rfloor$. Again the relative rounding loss is $o(1)$. In both cases each component now has finitely many retained classes of distinct positive values. Take the $\mu$-mass of a class as its intensity, omitting null classes. Reduce the $y_i$ proportionally on that class so the new weighted sum equals its assigned value, then take conditional means within the class as the entries $y_{ij}$. Jensen for \eqref{price} and \eqref{reweight} give the required budgets for these entries.
+
+For $p=3$ also assign
+\[
+ z_i^3=\int_{\{X^*>M_n\}} y_i^3\ind_{\{y_i>b'_i\}}\,d\mu
+\]
+using the contributions before class rounding. The domains are disjoint, so \eqref{cost} still holds. The weighted sum of the uncharged contributions is at most $\sum_i w'_i b'_i\le1$. On $X^*>M_n$ the charged sum is therefore at least $(1/c-1/M_n)X^*$. Minkowski there gives
+\begin{equation}\label{escape}
+ (1/c-1/M_n)^3 R_n^0\le \overline{\big(\textstyle\sum_i w'_i z_i\big)^3}.
+\end{equation}
+No restriction on joint hits across sides is used.
+
+The resulting mixture has $\bar K=K_n^0+o(1)$ and $\bar V\le1$. For $d>0$ also $\bar V\to1$. To normalize in this case put $q=\bar V^{1/(p-2)}$ and multiply all entries $y_{ij}$ and the new span by $q$, and intensities by $1/(q^2\bar V)$. This preserves the budgets by $P_b(qy)\le q^p P_b(y)$, leaves $z_i$ unchanged, and changes $\bar K$ by $o(1)$. For $d=0$ give a vanishing positive weight to an additional unit-length sign profile, proportionally reducing the other weights. Use one state of size one there with intensity making the variance exactly one. Keep span zero. This can only increase $\bar K$ up to an $o(1)$ loss, and changes $\bar R$ by $o(1)$.
+
+Finally the cell integral is convex in the correction. We may bound its supremum using the two endpoints of the allowed signed coefficient of $D$ and a single kernel $J_a^{(3)}$. The zero kernel belongs to the closed hull, so excess capacity in \eqref{escape} does no harm. By symmetry of $U$, evenness of $D,\phi$ and $J_{-a}^{(3)}(x)=-J_a^{(3)}(-x)$ the sign of the endpoint can be taken positive. The cell integral is Lipschitz in $L^1$ perturbations of the correction and in the span. Since the constructed spans tend to $d$, Lemma~\ref{cellupper} gives the upper bound in Theorem~\ref{exact}, by applying this argument to near maximizers.
+
+\section{Realizing every finite profile}\label{realprof}
+Fix a finite admissible mixture, $d$, and, for $p=3$, $a\ne0$. Take $a=1$ when $p>3$. All limits in the construction are for fixed finite data. As in Section~6 we can round $k$ down in the lower bound. Use $\lfloor N\rfloor$ blocks with the proportions of the profiles rounded to integers up to bounded error. They fit in $n$ vertices. Different blocks will be independent.
+
+\paragraph{Removing the convexification.}
+We first replace \eqref{price} by the actual cost $y^p\ind_{\{y>b\}}$. Take a common integer $M$, replacing each type $i$ by $M$ copies of weight $w_i/M$ and each state $j$ by $M$ copies of intensity $\lambda_j/M$. For each original pair with $b_i<y_{ij}<p b_i/(p-1)$, approximate the linear segment by mixing the two endpoints. In each row of the pair's $M$ by $M$ array use a fraction $\beta$ of entries equal to
+\[
+ b_i+(y_{ij}-b_i)/\beta ,
+\]
+the rest equal to $b_i$. Choose $\beta$ a positive multiple of $1/M$ approaching the required interpolation fraction $(y_{ij}-b_i)/(p b_i/(p-1)-b_i)$. Use cyclic shifts so every column also has fraction $\beta$. All other entries are copied unchanged. Every state size is preserved exactly, and every copy of a type pays a cost converging to the convexified cost. Call entries at most their threshold free and the remaining entries charged.
+
+For a small loss take $0<q<1$ close to one. Multiply all entries, $d$ and $z_i$ by $q$, replace $s_i$ by $\sqrt q\,s_i$, and multiply the intensities by $q^{-2}$. Keep the assigned roles even if a charged entry could now be free. With $M$ sufficiently large, every positive length satisfies
+\begin{equation}\label{strictbudget}
+ s_i^p+\frac{\sum_{j\ {\rm charged\ for}\ i}\lambda_j y_{ij}^p+z_i^p}{\tau L_i}<1
+\end{equation}
+in the new notation, since the three terms before rounding were reduced by factors $q^{p/2},q^{p-2},q^p$. Positive free entries lie strictly below the new threshold. The averaged variance remains one and $(\bar K,d,\bar R)$ changes to $(q\bar K,qd,q^3\bar R)$. We work with these new data until the last limit.
+
+\subsection{A product law on each side}
+Reserve $4H$ Gaussian sides of length $\lfloor l\rfloor$ and a singleton as in Section~9, with $H=\lceil K_0u\rceil$ for a sufficiently large fixed $K_0$ common to the mixture. Put $k'=k-4H-1$. Use $m_i=\lfloor k'w_i\rfloor$ sides of length $h_i=\lfloor lL_i\rfloor$ for type $i$, omitting zero lengths. Take a complete multipartite graph on these sides and the reserved sides, with the singleton as its own side. This fits since $\sum_i w_iL_i\le1$. Any unused vertices are isolated zeros. Within a block sample one common state $J$ with probabilities $\rho_j=\lambda_j/D_k$ for $j>0$, giving the rest to state zero. Set $x_0=0$.
+
+For each positive length prescribe the following unconditional product law before coupling the sides. Each coordinate has a fair sign of amplitude $s_i$ and, independently, a possible spike. Let $q_i$ be the sum of $\rho_j$ for states charged for $i$. Use spike probability $1-(1-q_i)^{1/h_i}$ per coordinate and, given a spike, select a charged label $j$ with probability $\rho_j/q_i$ and raw size $u\sqrt l\,y_{ij}$. If $q_i=0$ use no spikes. Center by subtracting the unconditional mean. The limiting absolute $p$th moment of one coordinate is
+\begin{equation}\label{coormom}
+ s_i^p+\frac{\sum_{j\ {\rm charged\ for}\ i}\lambda_j y_{ij}^p}{\tau L_i}.
+\end{equation}
+Indeed $(u\sqrt l)^p/(D_k h_i)\to1/(\tau L_i)$ and the spike moments of every lower positive order tend to zero. This also shows that centering does not alter the limit.
+
+Measure uncentered side sums in units $u\sqrt l$. We specify conditional laws given $J$ that mix to the product law just described.
+\begin{itemize}
+\item For charged state $j$ use the law given that the first spike in coordinate order has label $j$. This event has probability exactly $\rho_j$. Its conditional mean in side units is $y_{ij}+O(D_k^{-1})$, since the remaining expected count is $O(D_k^{-1})$ and the signs have mean zero.
+\item Partition the no-spike law, allowing random splitting of atoms. For each free state take conditional mass $\rho_j/(1-q_i)$ with mean exactly $y_{ij}$. For a positive entry use two fixed small intervals, one on each side of the desired mean and both inside $(0,s_i\sqrt{L_i})$. Each has probability much larger than $D_k^{-1}$. Indeed for the signs on $h_i$ coordinates the tilt of Proposition~\ref{ber} at $\beta u$ with $0<\beta<1$ concentrates the normalized sum divided by $u$ near $\beta$. Reversing it on a sufficiently small interval about $\beta$ costs at most $k^{\beta^2+\epsilon}$ for arbitrarily small fixed $\epsilon>0$. Use $h_i/l\to L_i$ to transfer this to side units. Taking submasses in the two intervals in suitable proportions gives the prescribed mean. Finitely many earlier removals of size $O(D_k^{-1})$ do not exhaust the intervals. For zero entries take symmetric mass from a central interval disjoint from all the positive bands, or split the atom at zero if $s_i=0$.
+\item Use the residual law on a miss. Its mean in side units is $O(D_k^{-1})$ by the unconditional mean and the just computed hit means.
+\end{itemize}
+These conditional specifications concern a whole vector on a single side. We next couple the vectors within each type without changing any of those specifications.
+
+\subsection{Correction with a common grid}
+Let $W$ denote the uncentered sum on a side in the same units. For any fixed $M_0>0$ one may take a fixed $F$ so large that, for $W_F=\max(-F,\min(F,W))$,
+\begin{equation}\label{cap}
+ \E|W-W_F|^p=O(k^{-M_0})
+\end{equation}
+uniformly over the finitely many types. For signs the subgaussian tail at $F/2$ costs $O(k^{-c_i F^2})$ for some $c_i>0$ when $s_i>0$, by the bound in Proposition~\ref{ber} and tail integration. For spikes use the upper bound $(O(D_k^{-1}))^j/j!$ for exactly $j$ spikes and bounded sizes in side units. The positive excess of the absolute sum over $F$ is bounded by the sum of the two excesses over $F/2$.
+
+Choose $M_0>p(p-1)/(p-2)+4p$. Conditional on $J$, stratify the $m_i$ capped sums within each type as in Proposition~\ref{ber} and then sample each full vector given its capped sum and state. Thus the original unconditional product law on each side is recovered. Each type's capped total differs from its conditional mean by at most $2F$. The centered excess of the actual total over the capped total, with negative sign and converted back to raw units, is assigned to the singleton. Its absolute $p$th moment is $O((ku\sqrt l)^p k^{-M_0})=o(1)$ by convexity. Capping changes each conditional mean by $o(D_k^{-1})$, since each state used has probability at least a constant times $D_k^{-1}$ and \eqref{cap} holds with the chosen exponent.
+
+After the singleton correction the centered total in side units differs from
+\begin{equation}\label{target}
+ k'\left(x_J-\sum_{j>0}\rho_j x_j\right)
+\end{equation}
+by a bounded amount. Indeed rounding the side counts costs $O(1)$, conditional mean errors cost $O(k'/D_k)$, and the stratification errors sum to $O(1)$. The bound is independent of $K_0$ since the target uses $k'$ itself. The discrepancy is centered unconditionally. In raw units it is $O(u\sqrt l)$, so, choosing $K_0$ sufficiently large, Lemma~\ref{repair} and the Gaussian lift of Section~6 cancel it exactly. Use a Gaussian standard deviation strictly below $(\E|Z|^p)^{-1/p}$.
+
+Consequently the normalized contribution of the block before any further marks is exactly $A(k'/k)(x_J-\E x_J)$. Let $T_0$ denote the sum of these independent contributions. Its variance tends to $\bar V=1$, the summed signed third moments divided by $A$ tend to $\bar K$, and summed fourth moments are $O(A^2)$. These statements follow by $N=D_k/A^2$ and $\rho_j=\lambda_j/D_k$, with the centering terms in the second and third moments contributing relative order $O(1/D_k)$ for nonzero profiles. If $d>0$, the support of $T_0$ lies on a translate of $A(k'/k)d\ZZ$.
+
+\subsection{Poisson allocation at the third moment}
+For $p=3$, a profile with $R>0$ must still realize the correction from $z_i$. Independently of the corrected background draw a common Poisson count of mean
+\[
+ \eta=\frac{A^3 R}{D_k |a|^3}
+\]
+in each such block, independently across blocks. For every occurrence, in every physical main side of type $i$ with $z_i>0$ choose one uniformly random coordinate, independently across occurrences and sides. Give that coordinate an additional raw displacement
+\[
+ \frac{a\sqrt n\,z_i}{\sum_h m_h z_h}.
+\]
+Center each coordinate by its expected addition. The counts within a given side are independent Poisson variables of mean $\eta/h_i$, by factorization of their generating function. Thus adding the marks preserves the required product law on each side. The normalized total mark is exactly $a$ times the centered Poisson count, even for multiple occurrences.
+
+The added third absolute moment per coordinate tends to $z_i^3/(\tau L_i)$ since a centered Poisson variable of small mean $\gamma$ has absolute third moment $\gamma+O(\gamma^2)$, $\sum_h m_h z_h\sim k R^{1/3}$ and $k/(u\sqrt l)\to\tau$ at $p=3$. Its first two absolute moments tend to zero. By independence and the cubic expansion of the sum of absolute values, the mixed terms are $o(1)$. Equations \eqref{strictbudget} and \eqref{coormom} therefore leave strict moment slack. There are no such marks at $p>3$.
+
+\paragraph{Normalization and the lower bound.}
+Write $T_*$ for the sum including marks. The total Poisson rate divided by $A$ tends to $\bar R/|a|^3$, hence $\sigma_*^2=\Var T_*\to1$. Divide all vertices by $\sigma_*$. This preserves the moment bound for large rows by the strict slack, including the reserved sides. For fixed real frequency $\xi$, the logarithm of the characteristic function of $T_*/\sigma_*$ is
+\[
+ -\xi^2/2+A\left[
+ \bar K(\tI\xi)^3/6+
+ \frac{\bar R}{|a|^3}\big(\exp(\tI\xi a)-1-\tI\xi a+\xi^2 a^2/2\big)
+ \right]+o_\xi(A).
+\]
+Here the compensated quadratic term follows from exact variance one. The background fourth moments give the needed Taylor error, and the Poisson logarithm is exact with displacement $a/\sigma_*$. The inversion argument of Section~7 applies with $A$ in place of $r$, since the marks have variance $O(A)$ and the background summed absolute third moments are $O(A)$. The $L^1$ bound follows from the order estimate of Sections~2--7. With probability $1-O(A)$ there is no Poisson occurrence, leaving a translated grid of spacing $A(k'/k)d/\sigma_*$ when $d>0$. Lemma~\ref{celllower} therefore gives the objective in \eqref{exactvar} as a lower bound. Sending the initial slack parameter $q\uparrow1$ proves the limit in Theorem~\ref{exact}.
+
+\paragraph{Endpoints.}
+Every fixed $t>0$ can be attained by taking integral $k\to\infty$, $m\sim k^{p/(p-2)}/(2t^2\log k)$ and $n$ sufficiently large that $A,C\to0$. For any sequence $t_j$ tending to zero or infinity choose a row on the sequence for $t_j$ with $k\ge j$, $A+C<1/j$, $|(C/A)/t_j-1|<1/j$ and $|M/A-\mathcal G_p(t_j)|<1/j$. Applying \eqref{sep} to these rows proves both endpoint assertions. This completes Theorem~\ref{exact}.
+
+\section{Finite approximation with a size bound}\label{finite}
+The supremum in \eqref{exactvar} admits a quantitative reduction. In particular the formula can be approximated without searching over graphs, unbounded numbers of side types, or arbitrary jump laws.
+
+\begin{proposition}\label{size}
+Let $H=2+2^p\tau$, $0<\epsilon<1$ and $M>2H$. Write $m_*=\lceil M/\epsilon\rceil$. Restrict \eqref{exactvar} to two profiles or fewer, at most $m_*$ states per profile, and at most $m_*+3$ side types per profile. Denote the supremum so restricted by $G_*$. Then
+\[
+ 0\le \mathcal G_p(t)-G_*
+ \le 4\epsilon+\frac{3H+H^2/4}{M}
+    +\begin{cases}
+       0 & p=3,\\
+       2^p\tau M^{3-p} & p>3 .
+     \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+Delete the states with $x_j>M$ and let $K_{\rm tail}$ be their mixture-averaged cubic mass. The variance lost is at most $H/M$ by \eqref{profbound}. For $p>3$ the cubic loss is at most $2^p\tau M^{3-p}$, also by \eqref{profbound}. For $p=3$, replace $z_i$ by
+\[
+ z_i'=\left(z_i^3+\sum_{x_j>M}\lambda_j(y_{ij}-b_i)_+^3\right)^{1/3}.
+\]
+This respects \eqref{cost}. Minkowski applied to the vectors with coordinates $z_i$ and $\lambda_j^{1/3}(y_{ij}-b_i)_+$, averaged over $i$, gives
+\[
+ \bar R'\ge\bar R+(1-1/M)^3K_{\rm tail}.
+\]
+Thus we can recover the deleted skew term to $L^1$ error at most $3H/M$, using $J_{0^+}^{(3)}=D$ for the added capacity. More precisely, if $\bar R'>0$ then $(\bar R J_a^{(3)}+(1-1/M)^3K_{\rm tail}D)/\bar R'$ is in the closed convex hull of the normalized kernels, with unused mass assigned to zero. If $\bar R'=0$ there is nothing to replace. A supremum over one kernel is at least the value at that combination by convexity. Here and below $\|D\|_1\le1$, and the cell integral changes by at most $|\Delta d|/4$ under a change of span.
+
+If $d\ge\epsilon$, at most $m_*$ distinct levels remain. Merge equal levels by averaging each side's entries with weights proportional to the intensities. This preserves the levels and does not increase costs by convexity. Restore variance one by the scaling at the end of Section~\ref{toprofile}, using $q=\bar V^{1/(p-2)}$ with the retained variance $\bar V\ge1-H/M$. The span loss is at most $dH/M$. The skew coefficient is multiplied by $q/\bar V\ge1$. In the supremum over kernels an increase in the nonnegative skew coefficient cannot hurt, since the supremum is convex and even in that coefficient by reflection. For $p>3$ this follows directly from symmetry of $U$. Since $d\le H$, the cost of the span change is at most $H^2/(4M)$.
+
+If $d<\epsilon$, set it to zero. Round each retained size down to a multiple of $\epsilon$, reducing all its side contributions proportionally and deleting zeros. The cubic loss is at most $3\epsilon$ since $x^3-(x-\epsilon)_+^3\le3\epsilon x^2$. Merge equal levels as above. Restore the lost variance by adding a profile of arbitrarily small mixture weight with unit sign level and suitably chosen intensity, keeping span zero. This costs arbitrarily little in the objective.
+
+Finally reduce to two profiles by the weight argument in Section~\ref{profiles}. Within each, the side averages to preserve are the length, the $z_i$ coordinate and at most $m_*$ entries. They are a convex combination in dimension at most $m_*+2$. By eliminating affine dependencies we need at most $m_*+3$ types, preserving all constraints since the retained types still satisfy \eqref{cost} individually.
+\end{proof}
+
+\section{When a clique is optimal}\label{plateau}
+The optimization also yields a qualitative description of the transition. Write
+\[
+ t_+=\frac{p}{2\sqrt{p-1}},\qquad B_0=\|D\|_1=\frac{2\phi(1)}{3}<B .
+\]
+The evaluation of $B_0$ follows by integrating $(x\phi(x))'$, and strictness follows from averaging over $U$ near $x=1$.
+
+\begin{theorem}\label{threshold}
+For each $p\ge3$ there exists $t_c=t_c(p)$ such that
+\begin{align*}
+ \mathcal G_p(t)&>B\max(1,t) && (0<t<t_c),\\
+ \mathcal G_p(t)&=Bt && (t\ge t_c).
+\end{align*}
+In particular the clique construction is asymptotically optimal throughout the second interval. The threshold satisfies
+\[
+ t_+\le t_c\le\frac{B}{B-B_0}\,t_+,\qquad
+ t_c\le\frac{p-2}{p-3}\,t_+\quad(p>3).
+\]
+At $p=3$ we have $t_c>t_+$.
+\end{theorem}
+
+\begin{proof}
+Fix one profile. Call states with $x_j>t_+$ large, and denote their total intensity by $\Lambda$. We claim
+\begin{equation}\label{largeprice}
+ \sum_{x_j>t_+}\lambda_j x_j^p+R\le\tau .
+\end{equation}
+Indeed $y^p\le b^p+P_b(y)$ by \eqref{price}, since $y^p-P_b(y)$ is nonincreasing on $[b,b_*]$. Apply Minkowski to the vectors with large-state coordinates $\lambda_j^{1/p}y_{ij}$ and one additional coordinate $z_i$. By \eqref{cost} the $p$th root of the left side in \eqref{largeprice} is at most
+\begin{align*}
+ \sum_i w_i\big(\Lambda L_i^{p/2}s_i^p+\tau L_i(1-s_i^p)\big)^{1/p}
+ &\le\sum_i w_i\max\{\Lambda^{1/p}\sqrt{L_i},\,(\tau L_i)^{1/p}\}\\
+ &\le\max\{\Lambda^{1/p} t_+,\,\tau^{1/p}\}.
+\end{align*}
+The last step uses both $L^{1/p}\le(p-1+L)/p$ and $\sqrt L\le t_+(p-1+L)/p$, by concavity and the arithmetic-geometric mean inequality. The average of the affine factor is at most one. For $\Lambda>0$ the left-hand root is strictly larger than $\Lambda^{1/p} t_+$ by the definition of the states, so \eqref{largeprice} follows. The zero case is immediate.
+
+Let $v\in[0,1]$ be the mixture-averaged variance in the remaining states, those with $x_j\le t_+$. At $p=3$, \eqref{largeprice} gives $\bar K+\bar R\le t_+v+t$. For $p>3$, Hölder between the second and $p$th moments on large states gives
+\[
+ \bar K\le t_+v+t(1-v)^{(p-3)/(p-2)}.
+\]
+If $v=0$ we have $\bar K+\bar R\le t$. In general the objective is at most
+\begin{equation}\label{celllinear}
+ d B+(\bar K+\bar R-d)B_0 ,
+\end{equation}
+by the triangle inequality, $d\le\bar K$ and \eqref{tay}. Thus for $v=0$ we get at most $Bt$. If $v>0$ then $d\le t_+$, giving the bound $t_+ B+tB_0$, at most $Bt$ for $t\ge t_+ B/(B-B_0)$. For $p>3$, the tangent bound $(1-v)^\beta\le1-\beta v$ with $\beta=(p-3)/(p-2)$ yields $\bar K\le t$ once $t\beta\ge t_+$. This proves both sufficient conditions.
+
+The ratio $\mathcal G_p(t)/t$ is continuous and nonincreasing by the scaling in Section~\ref{profiles}. It is at least $B$ by the clique example, hence its equality set is a closed ray. Theorem~\ref{improvement} gives the strict comparison below $t_+$ and completes the dichotomy. At $p=3$, \eqref{align} with $j\to\infty$ gives $\mathcal G_3(t)\ge L(1+t,1)\ge(1+t)B_0$. At $t=t_+=3/(2\sqrt2)$ this exceeds $Bt_+$. For example, $B\le11/36$ by the uniform average formula and $B_0>4/25$ since $\phi(1)>6/25$ (use $\pi<22/7$ and $\exp(1)<11/4$). This proves strictness at the endpoint.
+\end{proof}
+
 \section{Scope and reproducibility}
-The open case for the leading constant in Theorem~\ref{main} is $p\ge3$ with $A/C$ tending to a finite positive value. Proposition~\ref{extra} narrows the gap at $p=3$, and Theorem~\ref{improvement} rules out the maximum of the two separate predictions on an explicit interval. A bound on the aggregate third moment alone loses the cost of using some vertices for synchronized excursions and others for moment-limited jumps. Determining the joint constraint remains a separate problem. The theorem does not give a rate for the final little-oh terms, or an extremal formula at fixed $k$.
+Theorems~\ref{main} and~\ref{exact} give a first-order equivalent for all growth rates in the convergence regime. Their proof optimizes over graphs. It gives no rate for the final little-oh terms and does not address fixed $k$, prescribed graph sequences or higher-dimensional transport. Proposition~\ref{size} controls approximation of the limiting constant only. Finding the exact value of $t_c(p)$ beyond our bounds and characterizing the optimizers, including whether the escaping term at $p=3$ ever favors a nonzero finite displacement, remain separate problems.
 
 \paragraph{Supplement.}
-The \href{https://github.com/Kohze/fractional-color-gaussian/releases/tag/v0.2.0}{versioned research archive} contains the source, finite checks, review notes and a partial Lean 4 formalization \cite{Lean,Mathlib}. The nine declarations verify a weighted square inequality and its covering consequence, the scalar phase identity and a bound on squared variances used in \eqref{res}, the cubic budget comparison, two-point centering, Bernoulli variance and skewness, and the outer positive branch of the uniform average calculation. The distributional constructions, analytic estimates and asymptotic theorem remain mathematical proofs in the text. The finite checks exercise marginal reconstruction and cancellation for discrete examples.
+The \href{https://github.com/Kohze/fractional-color-gaussian/releases/tag/v0.3.0}{versioned research archive} contains the source, finite checks, review notes and a partial Lean 4 formalization \cite{Lean,Mathlib}. The first nine declarations verify a weighted square inequality and its covering consequence, the scalar phase identity and a bound on squared variances used in \eqref{res}, the cubic budget comparison, two-point centering, Bernoulli variance and skewness, and the outer positive branch of the uniform average calculation. Six more declarations verify finite Minkowski aggregation, the large-state comparison given its per-side norm bounds, the quadratic contact inequality, two scalar threshold implications and the arithmetic for strictness at $p=3$. The distributional constructions, analytic estimates and asymptotic theorem remain mathematical proofs in the text. The finite checks exercise marginal reconstruction and cancellation for discrete examples.
 
 \paragraph{AI assistance.}
 OpenAI tools assisted with research, proof development, review, formalization and writing.
@@ -619,6 +928,8 @@ OpenAI tools assisted with research, proof development, review, formalization an
 \bibitem{first} R.~Gounder and S.~Schmidt. \emph{First-order limits and sharp Wasserstein-1 constants for dependency graphs}. \href{https://github.com/Kohze/sharp-w1-dependency-graphs/releases/tag/v0.1.0}{Preprint, 2026}.
 \bibitem{prescribed} R.~Gounder and S.~Schmidt. \emph{Sharp Gaussian transport constants on prescribed dependency graphs}. \href{https://github.com/Kohze/prescribed-graph-transport/releases/tag/v0.1.0}{Preprint, 2026}.
 \bibitem{bip} R.~Gounder and S.~Schmidt. \emph{Lattice effects and rare jumps in the mean central limit theorem for bipartite blocks}. \href{https://github.com/Kohze/bipartite-gaussian-lattice/releases/tag/v0.1.0}{Preprint, 2026}.
+\bibitem{Jan} M.~Janisch. \href{https://arxiv.org/abs/2611.36519}{\emph{A truncated-moment Berry--Esseen bound for dependency graphs}}. Preprint (2026).
+\bibitem{JL} M.~Janisch and T.~Lehéricy. \href{https://doi.org/10.1007/s10959-024-01363-z}{\emph{Berry--Esseen-type estimates for random variables with a sparse dependency graph}}. Journal of Theoretical Probability 37 (2024), 3627--3653.
 \bibitem{Janson} S.~Janson. \href{https://doi.org/10.1002/rsa.20008}{\emph{Large deviations for sums of partly dependent random variables}}. Random Structures \& Algorithms 24 (2004), 234--248.
 \bibitem{Lean} L.~de Moura and S.~Ullrich. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{\emph{The Lean 4 theorem prover and programming language}}. CADE 28 (2021).
 \bibitem{Mathlib} The mathlib Community. \emph{The Lean mathematical library}. \href{https://arxiv.org/abs/1910.09336}{arXiv:1910.09336}.
